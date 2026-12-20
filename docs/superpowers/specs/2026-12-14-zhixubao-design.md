@@ -46,7 +46,8 @@ React (5173) ──REST/WS──▶ SpringBoot (8080)
 | 数据库 | MySQL 8 | 用户要求，开发也用 MySQL |
 | 缓存/鉴权 | Redis 会话 token + 拦截器滑动续期 | 用户要求：拦截器在访问时刷新时间，不使用 refresh token |
 | Agent 取数 | 进程内工具直接调用 Spring Service | 无 HTTP 边界，权限与事务仍在 Service，不直连数据库 |
-| Agent 框架 / 模型 | Spring AI Alibaba 1.x（Graph + ReactAgent）+ DeepSeek V4.1 Flash（OpenAI 兼容） | 用户要求从 Python/LangGraph 迁移到 Spring AI Alibaba |
+| Agent 框架 / 模型 | Spring AI Alibaba 1.x Graph（显式节点）+ DeepSeek V4.1 Flash（OpenAI 兼容） | 用户要求从 Python/LangGraph 迁移到 Spring AI Alibaba；后续要求流程可控 |
+| Agent 编排 | Graph 显式节点 + 条件边 + 有界重试 | 流程可控，避免 ReactAgent 自由循环 |
 | Agent 部署 | 并入 `backtend`，单进程 | 避免 Java 调 Python 的跨语言不便 |
 | AI 入口 / 人机协作 | 单一 `POST /ai/chat`；`planDecision` 接受 / 拒绝（拒绝必填原因并重新规划） | 减少接口，Agent 自主决策；应用不经过模型，拒绝原因进入记忆 |
 | 实时 | WebSocket | 最贴合「多人实时感知」 |
