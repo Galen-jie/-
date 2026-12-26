@@ -185,7 +185,7 @@ route_request
 | `route_request` | 路由 | 有 `planDecision` 时按 ACCEPT / REJECT 路由；否则进入意图识别 | `next` |
 | `classify_intent` | LLM（结构化） | 识别意图，提取日期范围与偏好；信息不足时给出反问 | `intent`、`startDate`、`endDate`、`preferences`、`needAsk`、`askContent` |
 | `route_intent` | 路由 | 按 `intent` / `needAsk` 路由到分支 | `next` |
-| `gather_daily_context` | 确定性 | 调 `get_user_profile`、`get_user_items`、`get_conversation_history`，计算空闲时段 | `profile`、`items`、`freeSlots` |
+| `gather_daily_context` | 确定性 | 调 `get_user_profile`、`get_user_items`，计算空闲时段 | `profile`、`items`、`freeSlots` |
 | `generate_daily_plan` | LLM（结构化） | 生成日常方案草稿；输入包含上次校验错误 / 拒绝原因 | `plan` |
 | `validate_daily_plan` | 确定性 | 校验时间冲突、硬约束、黑名单、必填字段；写 `validationErrors` 与重试计数 | `validationErrors`、`planRetryCount`、`next` |
 | `gather_activity_context` | 确定性 | 调 `get_activity_context`、`list_my_activities`、`get_user_profile`；无 `activityId` 时选择或反问 | `activity`、`activities`、`profile`、`askContent` |
@@ -211,6 +211,7 @@ route_request
 | `route_request` | 无 `planDecision` | `classify_intent` |
 | `route_intent` | `needAsk = true` 或 `UNKNOWN` | `ask_user` |
 | `route_intent` | `DAILY_PLAN` / `ACTIVITY_PLAN` / `TODO_CREATE` / `CHAT` | 对应分支首节点 |
+| `gather_activity_context` | 无可用活动 / 需要补充 | `ask_user` |
 | `validate_daily_plan` | 合法 | `save_plan` |
 | `validate_daily_plan` | 有错且未超限 | `generate_daily_plan` |
 | `validate_daily_plan` | 有错且超限 / 需补充 | `ask_user` |
@@ -225,12 +226,20 @@ route_request
 ### 5.4 有界循环与安全
 
 - `MAX_PLAN_RETRY = 2`、`MAX_TODO_RETRY = 2`、`MAX_REJECT_REPLAN = 1`，均可配置。
+
 - 图递归上限（如 `recursionLimit = 20`）防止死循环；单节点超时（LLM 节点 30s，确定性节点 5s）。
+
 - 模型调用失败最多重试 1 次；失败写入 `error`，由 `finalize_reply` 返回 `ERROR`。
+
 - 写操作只在 `apply_plan`、`create_items`、`save_plan` 节点发生；其他节点只读。
+
 - 模型不能输出 `next` 路由，也不能调用工具；路由完全由条件边和状态键决定。
 
-### 5.5 节点实现示例
+  示例流程图
+
+  ![image-20261220193552550](C:\Users\15586\AppData\Roaming\Typora\typora-user-images\image-20261220193552550.png)
+
+### 5.5 节点实现示例!
 
 ```java
 @Component
