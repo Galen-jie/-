@@ -1,0 +1,18 @@
+# 非项目交付物：竞赛计划书、评审意见、汇报 PPT、导出 PDF 等
+# 项目需求 / 接口 / 设计等 Markdown 文档仍正常纳入版本管理。
+*.doc
+*.docx
+*.pdf
+*.ppt
+*.pptx
+*.pptm
+*.wps
+*.et
+*.dps
+*.xls
+*.xlsx
+~$*
+
+# Office 临时文件
+*.tmp
+*.bak
