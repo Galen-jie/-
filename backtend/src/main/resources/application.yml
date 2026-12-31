@@ -1,0 +1,54 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: zhixubao-backtend
+  profiles:
+    active: galen
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/zxb?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 连接池：Spring Boot 默认 HikariCP
+    hikari:
+      pool-name: ZhixubaoHikariCP
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      validation-timeout: 5000
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:123456}
+      timeout: 3s
+      connect-timeout: 2s
+  jackson:
+    time-zone: Asia/Shanghai
+
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+# 鉴权会话（由后续 SessionProperties 绑定）
+session:
+  idle-minutes: ${SESSION_IDLE_MINUTES:30}
+  max-days: ${SESSION_MAX_DAYS:0}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

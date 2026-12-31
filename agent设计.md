@@ -97,10 +97,10 @@ public class AgentChatState {
     PlanDecision planDecision;
 
     // 上下文（节点取数后填充）
-    List<ChatMessage> conversation;
-    UserProfile profile;
-    List<Item> items;
-    List<ActivitySummary> activities;
+    List<ChatMessage> conversation;  //对话记录
+    UserProfile profile; //用户印象 就是一些习惯，长期记忆
+    List<Item> items;  //事件列表  调用工具查数据库
+    List<ActivitySummary> activities;  //协同活动  同上
     ActivityContext activity;
     List<Slot> freeSlots;
 

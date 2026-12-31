@@ -13,6 +13,26 @@
 *.xlsx
 ~$*
 
+# 演示视频与浏览器未完成下载文件
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.flv
+*.wmv
+*.m4v
+*.crdownload
+
+# 演示材料制作临时工作区（PPT/视频诊断、素材、脚本）
+_diag/
+
 # Office 临时文件
 *.tmp
 *.bak
+
+# Java / Maven 构建产物
+target/
+*.iml
+.idea/
+*.log
